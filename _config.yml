@@ -1,4 +1,4 @@
-# Primary navigation: Home, Notes, and a direct link to the CV PDF.
+# Primary navigation: the site name, Blog Posts, and a direct link to the CV PDF.
 title: Honor Liu
 name: Honor Liu
 description: Robot Engineering student interested in robot control.
@@ -11,7 +11,7 @@ repository: HonorLiu0613/HonorLiu0613.github.io
 author:
   name: Honor Liu
   avatar: /images/profile.jpg
-  bio: Robot Engineering undergraduate at Northeast Electric Power University.
+  bio: Robot Engineering undergraduate, NEEPU
   email: honorliu2026@163.com
   github: HonorLiu0613
 

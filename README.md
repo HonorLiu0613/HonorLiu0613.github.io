@@ -1,15 +1,13 @@
 # Honor Liu — Personal Website
 
-A Jekyll website with Home and Notes in the primary navigation, plus a direct link to the CV PDF.
-Experience remains available as a standalone page. Filenames use English; article prose keeps its original language.
+A Jekyll academic homepage with a profile sidebar, a year-by-year blog archive, and a direct link to the CV PDF. The layout follows [Chunkit Lau's AcademicPages site](https://chunkitlau.github.io/).
 
 | Section | Source | URL |
 | --- | --- | --- |
-| Home | `_pages/home.md` | `/` |
-| Notes | `_pages/notes.html` | `/notes/` |
-| Experience | `_pages/experience.html` (not in primary navigation) | `/experience/` |
+| About me and news | `_pages/home.md` | `/` |
+| Blog Posts | `_pages/notes.html` | `/notes/` |
+| Experience | `_pages/experience.html` | `/experience/` |
 | CV PDF | `files/cv.pdf` | `/files/cv.pdf` |
-| CV compatibility redirect | `_pages/cv.html` | `/cv/` |
 
 ## Editing and synchronizing notes
 
@@ -42,47 +40,15 @@ exported to the website; their contents are not merged bidirectionally.
 - `_includes/rendered-notes/`: generated native article HTML; do not edit directly.
 - `assets/notes/<slug>/`: generated linked attachments with content hashes.
 - `_experience/`: experience articles; `_data/experience.yml` supplies the timeline.
-- `_data/navigation.yml`: the Home, Notes, and direct CV links.
-- `_data/home.yml`: research interests and education; reserved lists for future projects and awards.
-- `_includes/profile-sidebar.html`: the shared profile sidebar on Home and Notes.
-- `_data/note_palette.yml`: the eight colors shared by Home note pills and Notes rows.
-- `files/cv.pdf`: the embedded/downloadable CV document.
-- `images/experience/`: competition photos; legacy `images/notes/` URLs remain available.
+- `_data/navigation.yml`: the Blog Posts and direct CV links.
+- `_config.yml`: the name, profile photo, bio, and contact details.
+- `_includes/profile-sidebar.html`: the shared profile sidebar.
+- `assets/css/site.css`: layout, typography, archive, and article body styling.
 - `tools/website-note-sync/src/`: desktop plugin sources. Run its `build.py` to bundle `main.js`.
 - `docs/migration.md`: old article names and redirects.
-- `docs/homepage.md`: homepage sections and editing locations.
+- `docs/homepage.md`: homepage editing and new article instructions.
 
-Note properties include `title`, `date`, `updated`, `publish`, `domain`, `tags`, and `featured`.
-Home shows the latest three public notes by date; `featured` remains an optional metadata
-property and does not affect this selection. The plugin manages render-related properties
-and stable identifiers; keep them intact when editing website Markdown.
-
-## Styles
-
-- `assets/css/home.css`: shared Home/Notes profile layout, card borders, and responsive styling.
-- `assets/css/site.css`: navigation, page layouts, flatter note cards, timeline, and CV.
-- `assets/css/border.css`: generated article typography, scoped to `.note-body`, captured from
-  the active Obsidian theme and Style Settings. Current theme:
-  [Border 1.13.9 by Akifyss](https://github.com/Akifyss/obsidian-border).
-- `assets/css/syntax.css`: Rouge colors for Jekyll-rendered experience articles.
-- `assets/js/site.js`: article outline, code language labels, and copy buttons.
-- `assets/js/notes.js`: domain/tag filters, full-text search, and responsive row colors.
-- Notes filters and their options are present in the generated HTML. `_plugins/note-colors.rb` supplies desktop/mobile initial colors, avoiding a hidden search bar and all-pink cards during a cold load. The script enables the controls and handles subsequent filtering and resizing; `site.js` is loaded only on article pages.
-
-## Editing the homepage
-
-- Edit the English introduction and section labels in `_pages/home.md`.
-- The full-width Recent Notes card automatically lists the latest three public notes; adjust `slice: 0, 3` in `_pages/home.md` to change the count.
-- Edit education and research interests in `_data/home.yml`.
-- The `projects` and `awards` arrays in `_data/home.yml` are reserved for future sections; add their presentation to `_pages/home.md` when ready.
-- Update the shared profile bio in `_includes/profile-sidebar.html`; edit contact details and the avatar path in `_config.yml`.
-- Adjust layout, typography, card borders, and tag appearance in `assets/css/home.css`; general navigation and page transitions are in `assets/css/site.css`.
-- Edit the eight shared note colors in `_data/note_palette.yml`. Home field/topic pills and visible Notes rows sample this palette evenly, keeping the first and last colors. Notes filtering and column changes recalculate the rows.
-- The CV navigation item points directly to `files/cv.pdf`.
-
-The native renderer preserves common Markdown structures and syntax highlighting. Math uses
-the locally hosted MathJax 3.2.2 bundle with its Apache 2.0 license. Installed fonts and
-interactive plugin-specific content can differ between Obsidian and a browser.
+Blog Posts automatically lists notes with `publish: true`, grouped by publication year and ordered newest first. Use the existing Obsidian workflow, or add a standalone Markdown file to `_notes/` with `title`, `date`, and `publish: true`. The [editing guide](docs/homepage.md) includes both routes. The native renderer preserves Markdown structures, and math uses the locally hosted MathJax bundle.
 
 ## Local build
 

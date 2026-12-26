@@ -67,7 +67,7 @@ Obsidian 是日常写作入口。网站保留可编辑的 Markdown，作为公�
 ## 公开范围
 
 只有 YAML 属性 `publish: true` 的笔记会首次导出。已导入的网站 5 篇笔记保留公开状态，
-原有其他笔记保持私人状态。
+原有其他笔记保持私人状态。公开笔记同步并部署后，会按 `date` 自动进入 **Blog Posts** 的对应年份。
 
 ```yaml
 ---
@@ -141,11 +141,8 @@ web_slug: pid-control
 附件二进制内容不做双向合并。
 公开笔记之间的链接转为网页链接，未公开笔记的链接和嵌入仅显示文字，不导出其正文。
 
-正文 CSS 在每次同步时从 Obsidian 当前启用的主题与 Style Settings 中提取，
-只应用于 `.note-body`。当前使用 Akifyss 的
-[Border 1.13.9](https://github.com/Akifyss/obsidian-border)。
-主页、导航、卡片和时间线继续使用网站样式。
-字体还取决于访问者电脑中安装的字体；需要插件运行时交互的图表或特殊视图不保证等效。
+文章 HTML 由 Obsidian 原生渲染器生成。网页使用 `assets/css/site.css` 的统一排版，
+无需调整 Obsidian 主题来修改网页样式。需要插件运行时交互的图表或特殊视图不保证等效。
 
 ## 媒体平台草稿
 

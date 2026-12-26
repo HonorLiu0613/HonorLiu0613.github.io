@@ -1,8 +1,5 @@
 main:
-  - title: Home
-    url: /
-    section: home
-  - title: Notes
+  - title: Blog Posts
     url: /notes/
     section: notes
   - title: CV

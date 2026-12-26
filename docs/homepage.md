@@ -1,23 +1,32 @@
-# Homepage Editing Guide
+# 编辑主页和发布新文章
 
-The homepage is a short academic profile: introduction and interests, two education cards, then a full-width Recent Notes card showing the latest three public notes. The Recent Notes heading and All notes link sit above the card border, aligned with the Education section heading. Notes summaries are omitted on Home. Home and Notes share the profile sidebar, navigation alignment, and field/topic pill styles. The interface uses English without a language switch.
+- 修改自我介绍和 NEWS，编辑 `_pages/home.md`。
+- 修改名字、照片、简介和联系方式，编辑 `_config.yml`。
+- 修改导航，编辑 `_data/navigation.yml`。CV 链接直接打开 `files/cv.pdf`。
+- 调整页宽、字号、颜色和文章版式，编辑 `assets/css/site.css`。
 
-- `_pages/home.md`: introduction and section markup; automatically selects the latest three public notes by date, regardless of the `featured` property. Change the `slice: 0, 3` count to adjust how many appear.
-- `_data/home.yml`: education (`institution`, `program`, `period`) and research interests, plus reserved `projects` and `awards` lists.
-- `_layouts/home.html`: homepage two-column wrapper.
-- `_includes/profile-sidebar.html`: shared profile image, bio, and contact links for Home and Notes.
-- `_config.yml`: site name, description, email, GitHub username, and avatar path.
-- `assets/css/home.css`: Home/Notes layout, spacing, typography, card borders, and pill-shaped tags.
-- `assets/css/site.css`: common styles and page transitions; animation follows the system reduced-motion setting.
-- `_pages/notes.html` and `_includes/note-card.html`: Notes filters and cards, including `Field:` and `Tags:` labels.
-- `_data/note_palette.yml`: shared Home/Notes palette. Home field/topic pills sample the colors evenly across its recent-note rows. On Notes, the first visible row uses `#CC247C` and the last uses `#AA77E9`. With fewer than eight rows, colors are sampled evenly from the palette; with more rows, some colors repeat. One visible row uses the first color.
-- `assets/js/notes.js`: search, filters, and row color recalculation when filtering or changing the layout width.
-- `_plugins/note-colors.rb`: generates initial row colors for desktop and mobile during the build. The Notes filter controls and options are also rendered in HTML, so the layout and palette are ready before JavaScript downloads. Controls become enabled when the search script is ready; article-only scripts are loaded only on article pages.
-- `_data/navigation.yml`: Home, Notes, and direct CV links.
-- `files/cv.pdf`: the PDF opened directly by the CV navigation item.
+## 用 Obsidian 发布
 
-Project and award lists are reserved data interfaces, with no public sections rendered yet. Add the corresponding markup to `_pages/home.md` when ready to publish those records.
+1. 用 Templater 的 `website-note` 模板写新笔记，填写 `title`、`date` 和摘要 `excerpt`。发布前将 `publish` 改为 `true`。
+2. 首次同步前可填写英文 `web_slug`，例如 `pid-control`，使文章网址成为 `/notes/pid-control/`。
+3. 在 Obsidian 命令面板运行 `Website Note Sync: 预览并同步当前笔记`，检查结果并同步。
+4. 检查网站预览后提交并推送到 GitHub。Pages 部署完成后，文章会按 `date` 自动出现在 **Blog Posts** 对应的年份中。
 
-Home cards have a permanent 2px gray outline and a 4px warm brown-red top edge (`#b85450`). Notes cards use the same border widths with their assigned row color. Home and Notes field/topic pills use the same rounded shape, pale fill, and darker readable text; Home tags also link to the matching Notes filter. Card borders do not change on hover.
+现有笔记和附件的同步规则见 [Obsidian 同步指南](note-sync.md)。
 
-Desktop Recent Notes article titles use 20px type. Education uses 18px institution names, 16px program descriptions, and 14px dates, with 18px/20px card padding. The small-screen rules at 480px use 18px note titles and 17px/15px/13px education text. Adjust these selectors in `assets/css/home.css`: `.home-post h3`, `.home-education__item h3`, `.home-education__item p`, `.home-education__period`, and `.home-education__card`.
+## 直接添加 Markdown
+
+也可以在仓库中新建 `_notes/pid-control.md`。文件名决定网址，`date` 决定归档年份与排序。
+
+```markdown
+---
+title: PID 控制笔记
+date: 2026-11-16
+publish: true
+excerpt: 记录 PID 控制器的基本原理与调参过程。
+---
+
+从这里开始写正文。
+```
+
+文章含公式时，可添加 `mathjax: true`。直接在仓库新建的纯 Markdown 不需要填写 `rendered_body` 或 `rendered_source_hash`。已由 Obsidian 导出的旧文章请在 Obsidian 更新并重新同步。

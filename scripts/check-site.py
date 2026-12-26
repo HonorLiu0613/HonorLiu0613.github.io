@@ -2,7 +2,6 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote, urljoin
-import json
 import sys
 import xml.etree.ElementTree as ET
 
@@ -12,11 +11,14 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.references = []
+        self.archive_links = []
         self.duplicates = []
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'a' and 'archive-post-link' in attrs.get('class', '').split():
+            self.archive_links.append(attrs['href'])
         identity = attrs.get('id')
         if identity:
             if identity in self.ids:
@@ -59,24 +61,20 @@ for route in ['/', '/notes/', '/experience/', '/cv/']:
     if route not in pages:
         errors.append(f'Missing core section: {route}')
 
-index_path = root / 'notes-index.json'
-if index_path.exists():
-    index = json.loads(index_path.read_text(encoding='utf-8'))
-    urls = [entry['url'] for entry in index]
-    if len(urls) != len(set(urls)):
-        errors.append('Search index has duplicate note URLs')
-    for url in urls:
-        if url not in pages:
-            errors.append(f'Search result has no page: {url}')
-else:
-    errors.append('Missing notes search index')
+archive = pages.get('/notes/')
+urls = archive.archive_links if archive else []
+if len(urls) != len(set(urls)):
+    errors.append('Blog archive has duplicate post URLs')
+public_posts = {route for route, page in pages.items() if route.startswith('/notes/') and 'note-content' in page.ids}
+if set(urls) != public_posts:
+    errors.append('Blog archive links do not match the public post routes')
 
 feed_path = root / 'feed.xml'
 if feed_path.exists():
     feed = ET.parse(feed_path)
     entries = feed.findall('{http://www.w3.org/2005/Atom}entry')
     if len(entries) != min(len(urls), 20):
-        errors.append('RSS entry count does not match the public Notes collection')
+        errors.append('RSS entry count does not match the public blog archive')
 else:
     errors.append('Missing Notes RSS feed')
 
@@ -96,4 +94,4 @@ for directory in ['scripts', 'docs', 'tools', 'vendor', 'node_modules', 'talkmap
 if errors:
     print('\n'.join(errors))
     raise SystemExit(1)
-print(f'PASS: {len(pages)} HTML pages; all internal links, anchors, core routes, and search results resolve.')
+print(f'PASS: {len(pages)} HTML pages; internal links, archive, and feed verified.')

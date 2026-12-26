@@ -1,0 +1,9 @@
+{% assign reading_minutes = include.post.content | strip_html | number_of_words: 'auto' | times: 1.0 | divided_by: 200 | round | at_least: 1 %}
+<p class="post-reading-time">
+  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>
+  {{ reading_minutes }} minute read
+</p>
+<p class="post-date">
+  <strong><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="3.5" width="12" height="11" rx="1"/><path d="M2 7h12M5 2v3.5M11 2v3.5"/></svg> Published:</strong>
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%B %d, %Y' }}</time>
+</p>
