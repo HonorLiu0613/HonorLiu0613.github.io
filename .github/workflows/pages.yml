@@ -18,7 +18,14 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
       - uses: actions/configure-pages@v5
-      - run: bundle exec jekyll build --trace
+      - name: Build Jekyll site
+        shell: bash
+        run: |
+          if ! bundle exec jekyll build --trace 2>&1 | tee "$RUNNER_TEMP/jekyll-build.log"; then
+            message=$(head -n 12 "$RUNNER_TEMP/jekyll-build.log" | paste -sd ' ' -)
+            printf '::error::%s\n' "${message//%/%25}"
+            exit 1
+          fi
         env:
           JEKYLL_ENV: production
       - run: python3 scripts/check-site.py _site
