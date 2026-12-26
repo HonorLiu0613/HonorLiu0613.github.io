@@ -16,7 +16,7 @@
 <p dir="auto"><strong>为什么与自注意力类似？</strong></p>
 <p dir="auto">自注意力中的加权求和，可以简化表示为：</p>
 <p dir="auto"><span class="math-display">\[
- y_{i,c}=\sum_j a_{ij}v_{j,c} 
+y_{i,c}=\sum_j a_{ij}v_{j,c}
 \]</span></p>
 <p dir="auto">意思是：计算位置 (i)、通道 (c) 的输出时，把不同位置 (j) 上的值加权汇总。</p>
 <p dir="auto">注意，求和变化的是<strong>空间位置 (j)</strong>，通道 (c) 保持不变。所以，这个加权汇总步骤也主要承担空间信息混合；后续的线性层、MLP 等操作再进行通道混合。</p>
