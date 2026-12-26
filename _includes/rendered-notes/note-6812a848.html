@@ -1,0 +1,38 @@
+<h2 data-heading="摘要" dir="auto" id="摘要">摘要</h2>
+<p dir="auto">The “Roaring 20s” of visual recognition began with the introduction of Vision Transformers (ViTs), which quickly superseded ConvNets as the state-of-the-art image classification model. A vanilla ViT, on the other hand, faces difficulties when applied to general computer vision tasks such as object detection and semantic segmentation. It is the hierarchical Transformers (e.g., Swin Transformers) that reintroduced several ConvNet priors, making Transformers practically viable as a generic vision backbone and demonstrating remarkable performance on a wide variety of vision tasks. However, the effectiveness of such hybrid approaches is still largely credited to the intrinsic superiority of Transformers, rather than the inherent inductive biases of convolutions. In this work, we reexamine the design spaces and test the limits of what a pure ConvNet can achieve. We gradually “modernize” a standard ResNet toward the design of a vision Transformer, and discover several key components that contribute to the performance difference along the way. The outcome of this exploration is a family of pure ConvNet models dubbed ConvNeXt. Constructed entirely from standard ConvNet modules, ConvNeXts compete favorably with Transformers in terms of accuracy and scalability, achieving 87.8% ImageNet top-1 accuracy and outperforming Swin Transformers on COCO detection and ADE20K segmentation, while maintaining the simplicity and efficiency of standard ConvNets.</p>
+<h2 data-heading="1 核心贡献" dir="auto" id="1-核心贡献">1 核心贡献</h2>
+<h3 data-heading="1-1 提出了一套有效的现代卷积架构" dir="auto" id="1-1-提出了一套有效的现代卷积架构">1-1 提出了一套有效的现代卷积架构</h3>
+<p dir="auto">融合深度卷积，倒置瓶颈，大卷积核，LayerNorm等。</p>
+<h2 data-heading="网络结构" dir="auto" id="网络结构">网络结构</h2>
+<p dir="auto"><span class="internal-embed media-embed image-embed is-loaded"><img alt="Pasted image 20261226204537.png" src="/assets/notes/note-6812a848/b1b952c86a-pasted-image-20261226204537.png"></span></p>
+<p dir="auto">这张图揭示了ConvNeXt网络进行优化的心路历程。ConvNeXt是对ResNet-50架构进行的修改。<br>
+<span class="internal-embed media-embed image-embed is-loaded"><img alt="Pasted image 20261226204958.png" src="/assets/notes/note-6812a848/385082d683-pasted-image-20261226204958.png"></span></p>
+<h3 data-heading="MacroDesign" dir="auto" id="macrodesign">MacroDesign</h3>
+<p dir="auto"><strong>1.</strong> ConvNeXt学习了Swin-Transformer的<code>compute ratio</code> 通过修改计算比值，从原来的<code>“3,4,6,9”</code>更换到<code>“3,3,9,3”</code>模仿Swin-T的<code>“2,2,6,2”</code>的比例，性能提升至<code>79.4%</code>。<br>
+<strong>2.</strong> ConvNeXt修改了原ResNet-50的stem层，改为<code>4×4, s=4</code> 与Swin-T一致，性能提升至<code>79.5%</code>。</p>
+<h3 data-heading="ResNeXt" dir="auto" id="resnext">ResNeXt</h3>
+<p dir="auto"><strong>1.</strong>  采用<span class="unpublished-link">1. MobileNet</span>中<strong>深度可分离卷积</strong>，大大降低参数量，但性能也随之降低到<code>78.4%</code>，分析原因认为是stem层宽度问题，于是用<code>96</code>的width，性能提高到<code>80.5%</code>。原文给出的解释是：<strong>用深度可分离卷积的原因是深度卷积类似于自注意力中的加权求和操作，它是按通道进行操作的，即只在空间维度上混合信息。深度卷积和1 × 1卷积的结合导致了空间和通道混合的分离，这是VIT共有的属性，其中每个操作要么混合了空间或通道维度的信息，但不是两者都混合。</strong></p>
+<p dir="auto">深度可分离卷积可以单独分离出空间融合和通道融合（用1×1卷积核），原来直接卷积的操作是同时进行空间和通道的融合。</p>
+<p dir="auto"><strong>为什么与自注意力类似？</strong></p>
+<p dir="auto">自注意力中的加权求和，可以简化表示为：</p>
+<p dir="auto"><span class="math-display">\[
+ y_{i,c}=\sum_j a_{ij}v_{j,c} 
+\]</span></p>
+<p dir="auto">意思是：计算位置 (i)、通道 (c) 的输出时，把不同位置 (j) 上的值加权汇总。</p>
+<p dir="auto">注意，求和变化的是<strong>空间位置 (j)</strong>，通道 (c) 保持不变。所以，这个加权汇总步骤也主要承担空间信息混合；后续的线性层、MLP 等操作再进行通道混合。</p>
+<h3 data-heading="Inverted Bottleneck" dir="auto" id="inverted-bottleneck">Inverted Bottleneck</h3>
+<p dir="auto"><span class="internal-embed media-embed image-embed is-loaded"><img alt="Pasted image 20261226211646.png" src="/assets/notes/note-6812a848/a771f93910-pasted-image-20261226211646.png"></span></p>
+<p dir="auto">原来的bottleneck如图（a），改进后如图（c），<span class="unpublished-link">1. MobileNet</span>也<strong>提及了bottleneck的原因</strong>，原文给出的原因是：先把特征扩大四倍，再进行压缩，更好的训练特征信息。<br>
+<span class="internal-embed media-embed image-embed is-loaded"><img alt="Pasted image 20261226211745.png" src="/assets/notes/note-6812a848/0659ead1ee-pasted-image-20261226211745.png"></span></p>
+<h3 data-heading="Large Kernel Sizes" dir="auto" id="large-kernel-sizes">Large Kernel Sizes</h3>
+<p dir="auto"><strong>采用更大的卷积核</strong>，原文提到过去的卷积神经网络（辛顿时期）采用较大的卷积核例如<code>11×11</code>，但从<code>VGG-16</code>开始使用例如<code>3×3</code>的卷积核，但Swin-T采用了<code>7×7</code>的卷积核尺寸。本人认为是借鉴了类似于Vit中较大的空间交互范围。</p>
+<h3 data-heading="MicroDesign" dir="auto" id="microdesign">MicroDesign</h3>
+<p dir="auto"><strong>1.</strong>  更换激活函数<code>RELU</code>为<code>GELU</code>,本人认为是为了对齐Swin-T.认为是ReLU的一个更平滑的变体，被应用于最先进的Transformers中。<br>
+<strong>2.</strong>  <strong>更少的激活层。</strong> Transformer块中<strong>两个线性层之间只有一个激活函数层</strong>。而卷积常规的做法是在每一次卷积之后都加一层激活函数，我们考虑是不是这样的架构不先进，因此对齐Swin-T删除两个<code>1×1</code>线性映射的激活函数。<br>
+<span class="internal-embed media-embed image-embed is-loaded"><img alt="Pasted image 20261226213617.png" src="/assets/notes/note-6812a848/105473509b-pasted-image-20261226213617.png"></span></p>
+<p dir="auto"><strong>3.</strong>  <strong>Substituting BN with LN.</strong> 我认为是为了对齐，实测发现性能提高至<code>81.5%</code>。<br>
+<strong>4.</strong> <strong>将降采样做成一个单独模块，从残差块中拿出来。</strong> ResNet 通常通过新 Stage 的第一个残差块内的步长 2 卷积完成降采样；ConvNeXt 把它放在两个 Stage 的连接处。性能最终提高到<code>82%</code>。</p>
+<h2 data-heading="实验结果" dir="auto" id="实验结果">实验结果</h2>
+<p dir="auto"><span class="internal-embed media-embed image-embed is-loaded"><img alt="Pasted image 20261226214512.png" src="/assets/notes/note-6812a848/3963b3ee38-pasted-image-20261226214512.png"></span></p>
+<h2 data-heading="相关知识" dir="auto" id="相关知识">相关知识</h2>
+<p dir="auto"><span class="unpublished-link">1. MobileNet</span>内的深度可分离卷积和Bottleneck。</p>
