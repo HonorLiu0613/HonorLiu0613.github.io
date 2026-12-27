@@ -141,8 +141,8 @@ web_slug: pid-control
 附件二进制内容不做双向合并。
 公开笔记之间的链接转为网页链接，未公开笔记的链接和嵌入仅显示文字，不导出其正文。
 
-文章 HTML 由 Obsidian 原生渲染器生成。网页使用 `assets/css/site.css` 的统一排版，
-无需调整 Obsidian 主题来修改网页样式。需要插件运行时交互的图表或特殊视图不保证等效。
+文章 HTML 由 Obsidian 原生渲染器生成。文章正文使用同步生成的 `assets/css/border.css`，
+阅读页的标题区和目录布局在 `assets/css/reading.css`。需要插件运行时交互的图表或特殊视图不保证等效。
 
 ## 媒体平台草稿
 

@@ -1,29 +1,29 @@
 ---
 layout: default
 ---
-<article>
-  <header class="post-heading">
-    <h1 class="page-title">{{ page.title | escape }}</h1>
-    {% include post-meta.html post=page %}
-    {% if page.period %}<p class="post-date">{{ page.period | escape }}</p>{% endif %}
-  </header>
-  <div class="page-prose note-body" id="note-content">
-    {% if page.rendered_body %}{% include {{ page.rendered_body }} %}{% else %}{{ content }}{% endif %}
-  </div>
-  <footer class="post-footer">
-    {% if page.tags.size > 0 %}<p><strong>Tags:</strong> {{ page.tags | join: ', ' | escape }}</p>{% endif %}
-    {% if page.related_notes.size > 0 %}
-    <p><strong>Related posts:</strong>
-      {% for path in page.related_notes %}
-      {% assign related = site.notes | where: 'url', path | where: 'publish', true | first %}
-      {% if related %}<a href="{{ related.url | relative_url }}">{{ related.title | escape }}</a>{% endif %}
-      {% endfor %}
-    </p>
-    {% endif %}
-    {% if page.section == 'experience' %}
-    <a href="{{ '/experience/' | relative_url }}">← Experience</a>
-    {% else %}
-    <a href="{{ '/notes/' | relative_url }}">← Blog posts</a>
-    {% endif %}
-  </footer>
-</article>
+{% if page.section == 'experience' %}
+  {% assign archive_url = '/experience/' %}
+  {% assign archive_title = 'Experience' %}
+{% else %}
+  {% assign archive_url = '/notes/' %}
+  {% assign archive_title = 'Blog Posts' %}
+{% endif %}
+<div class="reading-layout">
+  <article class="note-article">
+    <header class="note-heading">
+      <a class="back-link" href="{{ archive_url | relative_url }}">← {{ archive_title }}</a>
+      <p class="note-domain"><span class="field-badge">{{ page.domain | default: page.kind | default: 'Notes' | escape }}</span></p>
+      <h1>{{ page.title | escape }}</h1>
+      <div class="note-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %d, %Y' }}</time>{% if page.updated %}<span>Updated {{ page.updated | date: '%b %d, %Y' }}</span>{% endif %}{% if page.period %}<span>{{ page.period }}</span>{% endif %}</div>
+      {% if page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in page.tags %}<li class="tag">{{ tag | escape }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </header>
+    <div class="note-body markdown-rendered" id="note-content">{% if page.rendered_body %}{% include {{ page.rendered_body }} %}{% else %}{{ content }}{% endif %}</div>
+    {% if page.related_notes.size > 0 %}<section class="related-notes"><h2>Related notes</h2><ul>{% for path in page.related_notes %}{% assign related = site.notes | where: 'url', path | where: 'publish', true | first %}{% if related %}<li><a href="{{ related.url | relative_url }}">{{ related.title }}</a></li>{% endif %}{% endfor %}</ul></section>{% endif %}
+    <footer class="note-footer"><a href="{{ archive_url | relative_url }}">← Back to {{ archive_title }}</a></footer>
+  </article>
+  <aside class="note-toc" aria-label="Article table of contents" hidden><details open><summary>On this page</summary><nav><ol id="toc-list"></ol></nav></details></aside>
+</div>

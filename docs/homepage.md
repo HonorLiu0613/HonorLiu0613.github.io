@@ -3,7 +3,8 @@
 - 修改自我介绍和 NEWS，编辑 `_pages/home.md`。
 - 修改名字、照片、简介和联系方式，编辑 `_config.yml`。
 - 修改导航，编辑 `_data/navigation.yml`。CV 链接直接打开 `files/cv.pdf`。
-- 调整页宽、字号、颜色和文章版式，编辑 `assets/css/site.css`。
+- 调整主页和博客列表的页宽、字号和颜色，编辑 `assets/css/site.css`。
+- 调整文章页布局，编辑 `assets/css/reading.css`。正文排版来自 Obsidian 同步的 `assets/css/border.css`。
 
 ## 用 Obsidian 发布
 

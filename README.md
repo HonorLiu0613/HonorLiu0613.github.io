@@ -43,7 +43,8 @@ exported to the website; their contents are not merged bidirectionally.
 - `_data/navigation.yml`: the Blog Posts and direct CV links.
 - `_config.yml`: the name, profile photo, bio, and contact details.
 - `_includes/profile-sidebar.html`: the shared profile sidebar.
-- `assets/css/site.css`: layout, typography, archive, and article body styling.
+- `assets/css/site.css`: homepage, blog archive, and shared navigation.
+- `assets/css/reading.css` and `assets/css/border.css`: article layout and Obsidian Border typography. `assets/js/site.js` supplies the article outline and code controls.
 - `tools/website-note-sync/src/`: desktop plugin sources. Run its `build.py` to bundle `main.js`.
 - `docs/migration.md`: old article names and redirects.
 - `docs/homepage.md`: homepage editing and new article instructions.

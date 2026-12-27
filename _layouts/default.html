@@ -14,7 +14,12 @@
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title | escape }} — Blog posts">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | versioned_asset | relative_url }}">
-  {% if page.layout == 'note' %}<link rel="stylesheet" href="{{ '/assets/css/syntax.css' | versioned_asset | relative_url }}">{% endif %}
+  {% if page.layout == 'note' %}
+  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | versioned_asset | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/border.css' | versioned_asset | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | versioned_asset | relative_url }}">
+  <script src="{{ '/assets/js/site.js' | versioned_asset | relative_url }}" defer></script>
+  {% endif %}
   {% include mathjax.html %}
 </head>
 <body>
@@ -25,8 +30,8 @@
       {% for link in site.data.navigation.main %}<a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}
     </nav>
   </header>
-  <div class="site-layout site-width">
-    {% include profile-sidebar.html %}
+  <div class="{% if page.layout == 'note' %}article-layout{% else %}site-layout site-width{% endif %}">
+    {% unless page.layout == 'note' %}{% include profile-sidebar.html %}{% endunless %}
     <main class="site-main{% if page.wide %} site-main--wide{% endif %}" id="main-content" tabindex="-1">{{ content }}</main>
   </div>
   <footer class="site-footer">
